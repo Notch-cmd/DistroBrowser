@@ -12,6 +12,8 @@ android {
     }
     // La version de prueba se instala junto a tu app actual, sin borrarla
     buildTypes { debug { applicationIdSuffix '.beta' } }
+    // Comprime el motor dentro del APK para que la descarga pese menos
+    packaging { jniLibs { useLegacyPackaging = true } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
