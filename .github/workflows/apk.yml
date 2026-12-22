@@ -1,5 +1,7 @@
 name: Compilar APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -14,3 +16,9 @@ jobs:
         with:
           name: DistroBrowser-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publicar el APK para descargarlo directo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/*.apk DistroBrowser-prueba.apk
+          gh release create "prueba-${{ github.run_number }}" DistroBrowser-prueba.apk --prerelease --title "Prueba ${{ github.run_number }}" --target "${{ github.sha }}"
